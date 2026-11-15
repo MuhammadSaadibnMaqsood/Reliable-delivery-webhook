@@ -43,3 +43,5 @@ export function buildApp(): express.Express {
 
   return app;
 }
+const app = buildApp();
+export default app;
