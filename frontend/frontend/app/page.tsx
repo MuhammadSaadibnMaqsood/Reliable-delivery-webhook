@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   KeyRound,
   RefreshCw,
@@ -47,6 +48,14 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center gap-3">
+            <Link
+              href="/docs"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            >
+              <BookOpen className="w-4 h-4" />
+              Docs
+            </Link>
+
             {health && (
               <Badge
                 variant={health.status === "ok" ? "success" : "warning"}
@@ -125,6 +134,12 @@ export default function HomePage() {
                   </Link>
                 </>
               )}
+              <Link href="/docs">
+                <Button variant="ghost" size="lg">
+                  <BookOpen className="w-4 h-4" />
+                  Read Documentation
+                </Button>
+              </Link>
             </div>
           </div>
 

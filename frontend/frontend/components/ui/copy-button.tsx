@@ -8,9 +8,15 @@ interface CopyButtonProps {
   value: string;
   className?: string;
   label?: string;
+  variant?: "light" | "dark";
 }
 
-export function CopyButton({ value, className, label }: CopyButtonProps) {
+export function CopyButton({
+  value,
+  className,
+  label,
+  variant = "light",
+}: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -21,12 +27,17 @@ export function CopyButton({ value, className, label }: CopyButtonProps) {
 
   return (
     <button
+      type="button"
       onClick={handleCopy}
       className={cn(
         "inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer",
-        copied
-          ? "bg-emerald-50 text-emerald-600"
-          : "bg-slate-100 text-slate-600 hover:bg-slate-200",
+        variant === "dark"
+          ? copied
+            ? "bg-emerald-500/20 text-emerald-300"
+            : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+          : copied
+            ? "bg-emerald-50 text-emerald-600"
+            : "bg-slate-100 text-slate-600 hover:bg-slate-200",
         className
       )}
     >

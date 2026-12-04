@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
+  BookOpen,
   ChevronRight,
   FolderKanban,
   KeyRound,
@@ -147,6 +148,19 @@ export function DashboardShell({
           >
             <FolderKanban className="w-4 h-4" />
             Projects
+          </Link>
+          <Link
+            href="/docs"
+            onClick={() => setSidebarOpen(false)}
+            className={cn(
+              "mt-1 flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+              pathname.startsWith("/docs")
+                ? "bg-indigo-50 text-indigo-700"
+                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            )}
+          >
+            <BookOpen className="w-4 h-4" />
+            Documentation
           </Link>
         </div>
 
